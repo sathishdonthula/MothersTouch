@@ -14,9 +14,9 @@ if(age){const show=()=>{const m=+age.value,y=m/12,out=$('#ageout');
  age.setAttribute('aria-valuetext',n+' '+s.textContent);
  for(const li of document.querySelectorAll('.prog li'))li.classList.toggle('on',m>=+li.dataset.a&&(m<+li.dataset.b||(+li.dataset.b===120&&m===120)));};
  age.addEventListener('input',show);
- // Gunnu grows with the age
+ // Jiru grows with the age
  const grow=()=>{const m=+age.value;for(const g of document.querySelectorAll('[data-stage]')){const[a,b]=g.dataset.stage.split(',');g.style.display=m>=a&&m<b?'':'none'}
-  $('.size').style.transform='scale('+(.6+.4*Math.sqrt((m-6)/114)).toFixed(3)+')'};
+  $('.size').style.transform='scale('+(.74+.26*Math.sqrt((m-6)/114)).toFixed(3)+')'};
  age.addEventListener('input',grow);show();grow();}
 // Feelings
 for(const b of document.querySelectorAll('.faces button'))b.addEventListener('click',()=>{
