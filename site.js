@@ -13,7 +13,14 @@ if(age){const show=()=>{const m=+age.value,y=m/12,out=$('#ageout');
  const s=document.createElement('small');s.textContent=m<12?'months':m===12?'year':'years';out.append(s);
  age.setAttribute('aria-valuetext',n+' '+s.textContent);
  for(const li of document.querySelectorAll('.prog li'))li.classList.toggle('on',m>=+li.dataset.a&&(m<+li.dataset.b||(+li.dataset.b===120&&m===120)));};
- age.addEventListener('input',show);show();}
+ age.addEventListener('input',show);
+ // Gunnu grows with the age
+ const grow=()=>{const m=+age.value;for(const g of document.querySelectorAll('[data-stage]')){const[a,b]=g.dataset.stage.split(',');g.style.display=m>=a&&m<b?'':'none'}
+  $('.size').style.transform='scale('+(.6+.4*Math.sqrt((m-6)/114)).toFixed(3)+')'};
+ age.addEventListener('input',grow);show();grow();}
+// Feelings
+for(const b of document.querySelectorAll('.faces button'))b.addEventListener('click',()=>{
+ for(const o of b.parentNode.children)o.setAttribute('aria-pressed',o===b);$('.moods .say').textContent=b.dataset.say});
 // Tour form writes a WhatsApp message; nothing is stored or sent by the site.
 const go=$('#go');
 const msg=()=>{const n=$('#name').value.trim(),a=$('#child').value.trim(),p=$('#prog').value;
